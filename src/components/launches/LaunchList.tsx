@@ -18,6 +18,8 @@ export interface LaunchListProps {
   isFetchingNextPage: boolean;
   isFetchNextPageError: boolean;
   fetchNextPage: () => void;
+  isFavorite?: (id: string) => boolean;
+  onToggleFavorite?: (id: string) => void;
 }
 
 export function LaunchList({
@@ -26,6 +28,8 @@ export function LaunchList({
   isFetchingNextPage,
   isFetchNextPageError,
   fetchNextPage,
+  isFavorite,
+  onToggleFavorite,
 }: LaunchListProps) {
   const reducedMotion = useReducedMotion();
   const listRef = useRef<HTMLUListElement>(null);
@@ -87,7 +91,11 @@ export function LaunchList({
                 transform: `translateY(${item.start - virtualizer.options.scrollMargin}px)`,
               }}
             >
-              <LaunchCard launch={launch} />
+              <LaunchCard
+                launch={launch}
+                isFavorite={isFavorite?.(launch.id)}
+                onToggleFavorite={onToggleFavorite}
+              />
             </li>
           );
         })}

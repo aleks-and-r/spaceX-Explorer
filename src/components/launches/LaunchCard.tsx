@@ -7,13 +7,30 @@ import { useRouter } from "next/navigation";
 import type { Launch } from "@/types/spacex";
 import { LaunchStatusBadge } from "@/components/common/Badge";
 import { formatLaunchDate } from "@/lib/format";
+import { clsx } from "@/lib/clsx";
+import { StarIcon } from "@/components/icons/StarIcon";
 
 export const LAUNCH_CARD_HEIGHT = 116;
 
-function LaunchCardComponent({ launch }: { launch: Launch }) {
+interface LaunchCardProps {
+  launch: Launch;
+  isFavorite?: boolean;
+  onToggleFavorite?: (id: string) => void;
+}
+
+function LaunchCardComponent({ launch, isFavorite = false, onToggleFavorite }: LaunchCardProps) {
   const router = useRouter();
   const href = `/launches/${launch.id}`;
   const prefetch = useCallback(() => router.prefetch(href), [router, href]);
+
+  const handleFavorite = useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      onToggleFavorite?.(launch.id);
+    },
+    [launch.id, onToggleFavorite],
+  );
 
   return (
     <article
@@ -56,6 +73,20 @@ function LaunchCardComponent({ launch }: { launch: Launch }) {
           />
         </div>
       </div>
+
+      {onToggleFavorite && (
+        <button
+          onClick={handleFavorite}
+          aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+          aria-pressed={isFavorite}
+          className={clsx(
+            "relative z-10 self-start p-1 transition-colors",
+            isFavorite ? "text-yellow-400 hover:text-yellow-300" : "text-muted hover:text-fg",
+          )}
+        >
+          <StarIcon filled={isFavorite} />
+        </button>
+      )}
     </article>
   );
 }

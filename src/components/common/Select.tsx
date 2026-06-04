@@ -16,7 +16,7 @@ export function Select({ options, label, className, id, ...props }: SelectProps)
       <select
         id={id}
         className={clsx(
-          "h-9 rounded-md border border-border bg-surface px-2 text-sm focus:border-accent focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+          "h-9 rounded-md border border-border bg-surface px-2 text-sm focus:border-accent focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 [&>option]:text-base",
           className,
         )}
         {...props}

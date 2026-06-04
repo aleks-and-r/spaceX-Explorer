@@ -3,6 +3,7 @@
 import { useEffect, useMemo } from "react";
 import { useFilters } from "@/hooks/useFilters";
 import { useLaunches } from "@/hooks/useLaunches";
+import { useFavorites } from "@/hooks/useFavorites";
 import { isApiError } from "@/lib/api/client";
 import type { LaunchFilters as Filters } from "@/lib/launchQuery";
 import { LaunchFilters } from "./LaunchFilter";
@@ -43,6 +44,7 @@ function emptyMessage(filters: Filters): { title: string; message: string } {
 
 export function LaunchesView() {
   const { filters, queryBody } = useFilters();
+  const { isFavorite, toggle } = useFavorites();
   const {
     data,
     status,
@@ -107,6 +109,8 @@ export function LaunchesView() {
             isFetchingNextPage={isFetchingNextPage}
             isFetchNextPageError={isFetchNextPageError}
             fetchNextPage={() => void fetchNextPage()}
+            isFavorite={isFavorite}
+            onToggleFavorite={toggle}
           />
         )}
       </div>

@@ -7,14 +7,13 @@ import { clsx } from "@/lib/clsx";
 const NAV_OPTIONS = [
   { href: "/launches", label: "Launches" },
   { href: "/favorites", label: "Favorites" },
-  { href: "/stats", label: "Stats" },
 ] as const;
 
 export function NavigationHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/80 backdrop-blur">
+    <header className="sticky top-0 z-40 transform-[translateZ(0)] border-b border-border bg-bg/80 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4">
         <Link
           href="/launches"
