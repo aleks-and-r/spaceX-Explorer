@@ -26,34 +26,6 @@ export const DEFAULT_FILTERS: LaunchFilters = {
 
 export const PAGE_SIZE = 20;
 
-type RawSearchParams = Record<string, string | string[] | undefined>;
-
-function one(value: string | string[] | undefined): string | undefined {
-  return Array.isArray(value) ? value[0] : value;
-}
-
-export function parseSearchParams(
-  searchParams: RawSearchParams,
-): LaunchFilters {
-  const result = one(searchParams.result);
-  const sortField = one(searchParams.sortField);
-  const sortDir = one(searchParams.sortDir);
-  const upcomingRaw = one(searchParams.upcoming);
-  return {
-    upcoming:
-      upcomingRaw === "true" ? true : upcomingRaw === "false" ? false : null,
-    result:
-      result === "success" || result === "failure"
-        ? result
-        : DEFAULT_FILTERS.result,
-    dateFrom: one(searchParams.dateFrom) ?? null,
-    dateTo: one(searchParams.dateTo) ?? null,
-    missionName: one(searchParams.missionName) ?? DEFAULT_FILTERS.missionName,
-    sortField: sortField === "name" ? "name" : DEFAULT_FILTERS.sortField,
-    sortDir: sortDir === "asc" ? "asc" : DEFAULT_FILTERS.sortDir,
-  };
-}
-
 export function buildLaunchQuery(
   filters: LaunchFilters,
   page: number,

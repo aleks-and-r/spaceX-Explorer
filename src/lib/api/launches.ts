@@ -1,32 +1,6 @@
 import { apiFetch } from "./client";
 import type { Launch, LaunchQuery, PaginatedResponse } from "@/types/spacex";
 
-export type LaunchStatsRow = Pick<
-  Launch,
-  "id" | "date_utc" | "success" | "upcoming"
->;
-
-export async function getAllLaunchesForStats(
-  signal?: AbortSignal,
-): Promise<LaunchStatsRow[]> {
-  const res = await apiFetch<PaginatedResponse<LaunchStatsRow>>(
-    "/launches/query",
-    {
-      method: "POST",
-      body: JSON.stringify({
-        query: {},
-        options: {
-          pagination: false,
-          sort: { date_utc: 1 },
-          select: ["date_utc", "success", "upcoming"],
-        },
-      }),
-      signal,
-    },
-  );
-  return res.docs;
-}
-
 export function queryLaunches(
   body: LaunchQuery,
   signal?: AbortSignal,
